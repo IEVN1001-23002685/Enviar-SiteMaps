@@ -52,7 +52,13 @@ function getServiceAccountCredentials(): ServiceAccountCredentials {
   return credentials;
 }
 
-export async function getAuthenticatedClient() {
+// El tipo de retorno se anota con InstanceType<typeof google.auth.GoogleAuth> y
+// no con GoogleAuth<AuthClient> de google-auth-library: el proyecto tiene dos
+// copias de esa libreria (la directa 10.9.0 y la anidada 10.5.0 que usa
+// googleapis), y anotar con la directa hacia un tipo no portable (TS2883).
+export async function getAuthenticatedClient(): Promise<
+  InstanceType<typeof google.auth.GoogleAuth>
+> {
   const credentials = getServiceAccountCredentials();
 
   const auth = new google.auth.GoogleAuth({

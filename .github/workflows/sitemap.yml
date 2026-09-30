@@ -2,13 +2,19 @@ name: Submit Sitemaps
 
 on:
   schedule:
-    - cron: "30 13 * * 5"
-      timezone: "America/Mexico_City"
+    # GitHub Actions solo entiende cron en UTC: la clave 'timezone' no existe
+    # para schedule y se ignoraba en silencio, asi que este job corria a las
+    # 13:30 UTC y no a las 13:30 de Mexico City. 13:30 CST = 19:30 UTC.
+    - cron: "30 19 * * 5"
 
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: submit-sitemaps
+  cancel-in-progress: false
 
 jobs:
   submit:
@@ -26,9 +32,16 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm install
+        # npm ci respeta el lockfile; npm install lo re resolvia en cada
+        # ejecucion y podia instalar versiones distintas a las probadas.
+        run: npm ci
+
+      # El typecheck nunca se ejecutaba en CI, asi que un error de tipos
+      # llegaba directo a produccion sin avisar.
+      - name: Typecheck
+        run: npm run typecheck
 
       - name: Submit sitemaps
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-        run: npx tsx src/index.ts
+        run: npm start

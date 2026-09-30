@@ -1,10 +1,12 @@
 {
   "name": "enviar-sitemaps",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Envio automatizado de sitemaps a Google Search Console",
+  "main": "src/index.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck"
   },
   "keywords": [],
   "author": "",
@@ -18,5 +20,9 @@
     "@types/node": "^26.1.1",
     "tsx": "^4.23.0",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "qs": "^6.16.0",
+    "brace-expansion": "^2.1.7"
   }
 }

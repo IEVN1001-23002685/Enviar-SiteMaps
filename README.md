@@ -97,8 +97,8 @@ Enviar-SiteMaps/
 git clone https://github.com/saul-greyna/Enviar-SiteMaps.git
 cd Enviar-SiteMaps
 
-# Instalar dependencias
-npm install
+# Instalar dependencias respetando el lockfile
+npm ci
 ```
 
 ---
@@ -141,18 +141,44 @@ Edita `config/sitemaps.json` con tus dominios y sitemaps:
 ## Uso
 
 ```bash
+# Verificar los tipos (lo que hace CI antes de enviar)
+npm run typecheck
+
 # Ejecutar el envío de sitemaps
-npx tsx src/index.ts
+npm start
 ```
 
 ### Salida esperada
 
 ```
-✅ Sitemap enviado exitosamente: https://tudominio.com/sitemap.xml → sc-domain:tudominio.com
-❌ Error al enviar sitemap: https://otro.com/sitemap.xml → sc-domain:otro.com
+=================================
+ENVIANDO 19 SITEMAPS
+=================================
 
-Resumen: 12 éxitos, 1 errores
+Enviando: https://www.desitec.com.mx/sitemap_index.xml
+OK Enviado correctamente
+
+Enviando: https://www.desitec.com.mx/post-sitemap.xml
+OK Enviado correctamente
+
+=================================
+RESUMEN
+=================================
+Enviados: 19
+Errores: 0
+=================================
 ```
+
+Si algún envío falla, el proceso termina con código de salida 1 para que el
+workflow de GitHub Actions lo marque como fallido.
+
+### Validación de `config/sitemaps.json`
+
+El archivo se valida antes de contactar a Google. Se rechaza, con un mensaje
+que señala la entrada exacta, si el contenido no es un arreglo, si está vacío,
+si a alguna entrada le falta `siteUrl` o `sitemapUrl`, si algún valor no es una
+URL http(s) o una propiedad de Search Console válida, o si hay entradas
+duplicadas.
 
 ---
 

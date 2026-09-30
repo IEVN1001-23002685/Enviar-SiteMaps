@@ -74,7 +74,6 @@ Enviar-SiteMaps/
 │   ├── index.ts                 # Punto de entrada
 │   ├── googleAuth.ts            # Autenticación con Service Account
 │   └── submitSitemaps.ts        # Lógica de envío de sitemaps
-├── auth/                        # [GIT-IGNORED] Credenciales de Google
 ├── package.json
 ├── tsconfig.json
 └── README.md

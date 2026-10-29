@@ -1,11 +1,15 @@
 name: Submit Sitemaps
 
 on:
-  schedule:
-    # GitHub Actions solo entiende cron en UTC: la clave 'timezone' no existe
-    # para schedule y se ignoraba en silencio, asi que este job corria a las
-    # 13:30 UTC y no a las 13:30 de Mexico City. 13:30 CST = 19:30 UTC.
-    - cron: "30 19 * * 5"
+  # Automatizacion pausada: el job ya no corre solo los viernes, pero sigue
+  # disponible para dispararse a mano desde la pestana Actions o con
+  # `gh workflow run "Submit Sitemaps"`. Para reactivarlo, descomenta el bloque.
+  #
+  # GitHub Actions solo entiende cron en UTC: la clave 'timezone' no existe
+  # para schedule y se ignoraba en silencio, asi que este job corria a las
+  # 13:30 UTC y no a las 13:30 de Mexico City. 13:30 CST = 19:30 UTC.
+  # schedule:
+  #   - cron: "30 19 * * 5"
 
   workflow_dispatch:
 
